@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { handleLogout } from "@/libs/auth/action"; // ← tambah import ini
 
 export default function DashboardLayout({ children }) {
   return (
@@ -9,9 +10,19 @@ export default function DashboardLayout({ children }) {
         <div className="max-w-5xl mx-auto flex justify-between items-center">
           <h1 className="text-xl font-bold">Maju Jaya IT</h1>
           <nav className="space-x-4">
-            <Link href="/">Beranda</Link>
-            <Link href="/product">Product</Link>
-            <Link href="/logout" className="text-red-200">Logout</Link>
+            <Link href="/" className="hover:text-blue-200 font-medium">
+              Beranda
+            </Link>
+            <Link href="/product" className="hover:text-blue-200 font-medium">
+              Product
+            </Link>
+            {/* Ganti Link logout jadi button */}
+            <button
+              onClick={handleLogout}
+              className="hover:text-red-200 text-medium font-medium"
+            >
+              Logout
+            </button>
           </nav>
         </div>
       </header>

@@ -1,44 +1,56 @@
-import Link from "next/link"; //Ini buat pindah halaman tanpa reload
+"use client";
+import { useState } from "react";
+import { authenticate } from "@/libs/auth/action";
+import { useFormStatus } from "react-dom";
+import Link from "next/link";
 
-export default function LoginPage() { //biar next.js tau ini halaman login
+export default function LoginPage() {
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const handleSubmit = async (formData) => {
+    const error = await authenticate(formData);
+    if (error) setErrorMessage(error);
+  };
+
   return (
-    <main className="min-h-screen flex items-center justify-center bg-black-100"> {/* biar halaman login full scren dan kontennya ketengah flex dan justify center dan bg warna grey */}
-      <div className="bg-white p-8 rounded-lg shadow-md w-96"> {/* buatk kotak login p itu panding,w-96 lebarnyo */}
+    <main className="min-h-screen flex items-center justify-center bg-gray-200">
+      <div className="bg-white p-8 rounded-lg shadow-md w-96">
         <h1 className="text-2xl font-bold mb-6 text-center text-blue-600">
           Login Maju Jaya
         </h1>
-
-        <form className="flex flex-col gap-4"> {/*buat forum login, dia vertikal atau kebawah */}
+        <form className="flex flex-col gap-4" action={handleSubmit}>
           <div>
-            <label className="block mb-1 font-medium text-gray-700">
-              Username
-            </label>
-            <input
-              type="text" //input biasa
-              required //harus diisi
-              className="w-full border p-2 rounded focus:outline-blue-500"
+            <label className="block mb-1 font-medium">Username</label>
+            <input type="text" name="username" required
+              className="w-full border p-2 rounded focus:outline-blue-500 text-black"
             />
           </div>
-
           <div>
-            <label className="block mb-1 font-medium text-gray-700">
-              Password
-            </label>
-            <input
-              type="password" //input buat paswsword disembunyikan
-              required
-              className="w-full border p-2 rounded focus:outline-blue-500"
+            <label className="block mb-1 font-medium">Password</label>
+            <input type="password" name="password" required
+              className="w-full border p-2 rounded focus:outline-blue-500 text-black"
             />
           </div>
-
-          <Link
-            href="/" //ganti dengan url dasboard nanti
-            className="bg-blue-600 text-white text-center py-2 rounded hover:bg-blue-700 mt-4 block"
-          >
-            Masuk ke Dashboard
+          {errorMessage && (
+            <p className="text-red-500 text-sm italic">{errorMessage}</p>
+          )}
+          <LoginButton />
+          <Link href="/register"
+            className="text-center text-sm text-gray-600 hover:text-gray-800 mt-4">
+            Belum punya akun? Daftar di sini
           </Link>
         </form>
       </div>
     </main>
+  );
+}
+
+function LoginButton() {
+  const { pending } = useFormStatus();
+  return (
+    <button type="submit" disabled={pending}
+      className="bg-blue-600 text-white text-center py-2 rounded hover:bg-blue-700 mt-4 block disabled:bg-gray-400">
+      {pending ? "Memproses..." : "Masuk ke Dashboard"}
+    </button>
   );
 }
